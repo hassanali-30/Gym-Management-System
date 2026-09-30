@@ -82,7 +82,15 @@ def main():
                 admin.add_trainer(trainers, uname)
             elif sub == "2":
                 uname = input("Enter member username: ")
-                age = int(input("Enter age: "))
+                age_text = input("Enter age: ").strip()
+                try:
+                    age = int(age_text)
+                except ValueError:
+                    print("Invalid age. Please enter a whole number.")
+                    continue
+                if age <= 0:
+                    print("Invalid age. Please enter a positive number.")
+                    continue
                 goal = input("Enter fitness goal: ")
                 admin.add_member(members, uname, age, goal)
             elif sub == "3":
@@ -127,3 +135,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
