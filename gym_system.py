@@ -40,14 +40,30 @@ class Admin(User):
         super().__init__(username, 'Admin')
 
     def add_trainer(self, trainers, username):
+        username = username.strip()
+        if not username:
+            print("Trainer username cannot be empty.")
+            return False
+        if any(trainer.username == username for trainer in trainers):
+            print(f"Trainer {username} already exists.")
+            return False
         trainer = Trainer(username)
         trainers.append(trainer)
         print(f"Trainer {username} added.")
+        return True
 
     def add_member(self, members, username, age, goal):
+        username = username.strip()
+        if not username:
+            print("Member username cannot be empty.")
+            return False
+        if any(member.username == username for member in members):
+            print(f"Member {username} already exists.")
+            return False
         member = Member(username, age, goal)
         members.append(member)
         print(f"Member {username} added.")
+        return True
 
     def view_all(self, trainers, members):
         print("\n--- All Trainers ---")
