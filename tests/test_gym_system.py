@@ -18,6 +18,16 @@ class GymDataIntegrityTests(unittest.TestCase):
         self.assertEqual([member.username for member in members], ["member-1"])
         self.assertEqual(members[0].goal, "strength")
 
+    def test_invalid_member_age_and_goal_are_rejected(self):
+        admin = Admin("admin")
+        members = []
+
+        self.assertFalse(admin.add_member(members, "member-1", 0, "strength"))
+        self.assertFalse(admin.add_member(members, "member-2", -1, "strength"))
+        self.assertFalse(admin.add_member(members, "member-3", "24", "strength"))
+        self.assertFalse(admin.add_member(members, "member-4", 24, "   "))
+        self.assertEqual(members, [])
+
     def test_blank_usernames_are_rejected(self):
         admin = Admin("admin")
         trainers = []
