@@ -57,6 +57,13 @@ class Admin(User):
         if not username:
             print("Member username cannot be empty.")
             return False
+        if type(age) is not int or age <= 0:
+            print("Member age must be a positive whole number.")
+            return False
+        if not isinstance(goal, str) or not goal.strip():
+            print("Member fitness goal cannot be empty.")
+            return False
+        goal = goal.strip()
         if any(member.username == username for member in members):
             print(f"Member {username} already exists.")
             return False
